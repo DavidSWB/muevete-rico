@@ -57,12 +57,6 @@ class SingUpPage extends StatelessWidget {
       );
 
     try {
-
-      UserDataModel userData = UserDataModel(
-        username: usernameController.text, 
-        email: emailController.text, 
-        password: '',
-        );
         
       if(context.mounted){
           Navigator.push(
