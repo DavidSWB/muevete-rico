@@ -61,6 +61,13 @@ class _SecondSingUpPageState extends State<SecondSingUpPage> {
 
       String uid = userCredential.user!.uid;
 
+      Map<String, dynamic> initialStats ={
+        'ankle': 0.0,
+        'knee': 0.0,
+        'hip': 0.0,
+        'shoulder': 0.0,
+      };
+
       Map<String, dynamic> userMap = {
         'username': widget.userData.username,
         'email': widget.userData.email,
@@ -69,8 +76,24 @@ class _SecondSingUpPageState extends State<SecondSingUpPage> {
         'weight': weight,
         'height': height,
         'createdAt': FieldValue.serverTimestamp(),
+        'stats': initialStats,
       };
 
+      WriteBatch batch = _firestore.batch();
+
+      DocumentReference userRef = _firestore.collection('usuarios').doc(uid);
+      batch.set(userRef, userMap);
+
+      DocumentReference historyRef = userRef.collection('historia').doc('registro_inicial');
+      batch.set(historyRef, 
+      {
+        'uid': uid,
+        'fecha_creacion': FieldValue.serverTimestamp(),
+        'logs': {}
+      });
+
+      await batch.commit();
+      
       await FirebaseFirestore.instance
         .collection('usuarios')
         .doc(uid)

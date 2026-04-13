@@ -6,7 +6,7 @@ import 'package:muevete_rico_mark_1/components/my_heading_one.dart';
 import 'package:muevete_rico_mark_1/components/my_secondarytext.dart';
 import 'package:muevete_rico_mark_1/components/my_textinputfield.dart';
 import 'package:muevete_rico_mark_1/pages/home_page.dart';
-import 'package:muevete_rico_mark_1/pages/my_forgot_page.dart';
+import 'package:muevete_rico_mark_1/pages/forgot_page.dart';
 import 'package:muevete_rico_mark_1/pages/sing_up_page.dart';
 
 class LoginPage extends StatefulWidget {
