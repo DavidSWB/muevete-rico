@@ -110,7 +110,7 @@ class _SecondSingUpPageState extends State<SecondSingUpPage> {
           btnOkOnPress: () {
             Navigator.pushAndRemoveUntil(
               context, 
-              MaterialPageRoute(builder: (context) => MyHomePage()),
+              MaterialPageRoute(builder: (context) => HomePage()),
               (route) => false
             );
           },

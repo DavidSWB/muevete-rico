@@ -39,7 +39,7 @@ class MyMediumDateBox extends StatelessWidget {
     }
 
     return Container(
-      width: 70,
+      width: 50,
       height: 70,
       decoration: BoxDecoration(
         color: backgroundColor,

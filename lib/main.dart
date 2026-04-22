@@ -1,13 +1,20 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'; // 1. Importar Riverpod
 import 'package:muevete_rico_mark_1/pages/login_page.dart';
-import 'package:muevete_rico_mark_1/pages/home_page.dart';
+import 'package:muevete_rico_mark_1/navigation_container.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(const MyApp());
+  
+  runApp(
+    // 2. Envolver con ProviderScope para habilitar Riverpod en toda la app
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -15,16 +22,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
       home: AuthWrapper(),
     );
   }
 }
 
-class AuthWrapper extends StatelessWidget {
+// 3. Cambiamos a ConsumerWidget para poder usar "ref" en el futuro
+class AuthWrapper extends ConsumerWidget {
+  const AuthWrapper({super.key});
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Nota: Aquí podrías crear un StreamProvider para FirebaseAuth más adelante,
+    // pero por ahora mantendremos tu lógica de StreamBuilder para no complicarlo.
+    
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
@@ -33,9 +46,9 @@ class AuthWrapper extends StatelessWidget {
           if (user == null) {
             return LoginPage();
           }
-          return MyHomePage();
+          return NavigationContainer();
         }
-        // Mientras carga, mostramos un indicador
+        
         return const Scaffold(
           body: Center(child: CircularProgressIndicator()),
         );

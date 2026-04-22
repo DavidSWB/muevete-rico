@@ -28,7 +28,6 @@ class _QuestionPageState extends State<QuestionPage> {
     _loadQuestions();
   }
   void _showSuccessDialog() {
-    // Puedes usar AwesomeDialog como en tu registro para mantener la estética
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
