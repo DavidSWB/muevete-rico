@@ -2,8 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart'; // 1. Importar Riverpod
-import 'package:muevete_rico_mark_1/pages/login_page.dart';
-import 'package:muevete_rico_mark_1/navigation_container.dart';
+import 'package:muevete_rico_mark_1/features/auth/presentation/pages/login_page.dart';
+import 'package:muevete_rico_mark_1/features/home/presentation/widgets/navigation_container.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,6 +47,7 @@ class AuthWrapper extends ConsumerWidget {
           if (user == null) {
             return LoginPage();
           }
+
           return NavigationContainer();
         }
         
